@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glossário - π Senática</title>
+    <link rel="shortcut icon" href="../img/icon2.png" type="image/x-icon">
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== ESTILOS DO MENU HAMBURGUER ===== */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .menu-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: var(--background-white);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* Animação do menu hambúrguer */
+        .menu-toggle.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        /* Estilos do menu mobile */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .main-nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: linear-gradient(135deg, var(--primary-blue), var(--footer-blue));
+                padding: 5rem 2rem 2rem;
+                transition: right 0.3s ease;
+                z-index: 998;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+
+            .main-nav.active {
+                right: 0;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .main-nav a {
+                display: block;
+                padding: 1rem;
+                border-radius: 8px;
+                font-size: 1.1rem;
+            }
+
+            .header-content {
+                position: relative;
+            }
+
+            .overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                z-index: 997;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+
+            .overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        /* ===== HERO SECTION ATUALIZADA ===== */
+        .page-hero {
+            background: 
+                linear-gradient(135deg, 
+                    rgba(34, 66, 137, 0.95) 0%, 
+                    rgba(26, 51, 102, 0.92) 50%, 
+                    rgba(20, 40, 80, 0.9) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T50,90 T30,70 T10,50 T30,30 Z" fill="white"/></svg>') repeat,
+                radial-gradient(circle at 20% 80%, rgba(255, 140, 47, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            color: var(--background-white);
+            padding: 6rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 65%, rgba(255, 140, 47, 0.1) 75%, transparent 85%),
+                linear-gradient(-45deg, transparent 65%, rgba(255, 255, 255, 0.05) 75%, transparent 85%);
+            animation: shine 8s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 140, 47, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(34, 66, 137, 0.1) 0%, transparent 30%);
+            z-index: 1;
+        }
+
+        .page-hero .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, #ffffff 0%, #e6f0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .page-hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: var(--line-height-loose);
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.1);
+            font-size: 2rem;
+            animation: floatRandom 15s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 70%; left: 10%; animation-delay: 2s; }
+        .floating-element:nth-child(3) { top: 30%; right: 5%; animation-delay: 4s; }
+        .floating-element:nth-child(4) { top: 80%; right: 15%; animation-delay: 6s; }
+        .floating-element:nth-child(5) { top: 50%; left: 15%; animation-delay: 8s; }
+        .floating-element:nth-child(6) { top: 20%; right: 20%; animation-delay: 10s; }
+
+        @keyframes floatRandom {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translate(20px, -15px) rotate(5deg) scale(1.1);
+            }
+            50% {
+                transform: translate(-15px, 10px) rotate(-3deg) scale(0.9);
+            }
+            75% {
+                transform: translate(10px, 20px) rotate(2deg) scale(1.05);
+            }
+        }
+
+        @keyframes shine {
+            0%, 100% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== ESTILOS PARA GLOSSÁRIO ===== */
+        .glossary-section {
+            padding: 5rem 0;
+            background: var(--body-background);
+        }
+
+        .glossary-search {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .glossary-search input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(34, 66, 137, 0.2);
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .glossary-search input:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(255, 140, 47, 0.1);
+        }
+
+        .glossary-search i {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light-gray);
+        }
+
+        .glossary-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .glossary-filter {
+            background: var(--background-white);
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .glossary-filter:hover,
+        .glossary-filter.active {
+            background: var(--primary-blue);
+            color: var(--background-white);
+        }
+
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .glossary-item {
+            background: var(--background-white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(34, 66, 137, 0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent-orange);
+        }
+
+        .glossary-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(34, 66, 137, 0.12);
+        }
+
+        .glossary-term {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .glossary-category {
+            display: inline-block;
+            background: var(--accent-orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .glossary-definition {
+            color: var(--text-light-gray);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .glossary-example {
+            background: var(--body-background);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-blue);
+        }
+
+        .glossary-example h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .glossary-example p {
+            margin: 0;
+            color: var(--text-light-gray);
+            font-style: italic;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light-gray);
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        
+        /* Tablets e telas menores */
+        @media (max-width: 1024px) {
+            .page-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .page-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .glossary-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        /* Tablets pequenos e celulares grandes */
+        @media (max-width: 768px) {
+            .page-hero {
+                padding: 4rem 0 3rem;
+                min-height: 50vh;
+            }
+            
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .floating-element {
+                font-size: 1.5rem;
+            }
+            
+            .glossary-section {
+                padding: 3rem 0;
+            }
+            
+            .glossary-search {
+                margin-bottom: 2rem;
+            }
+            
+            .glossary-filters {
+                margin-bottom: 2rem;
+                gap: 0.5rem;
+            }
+            
+            .glossary-filter {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .glossary-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .glossary-item {
+                padding: 1.5rem;
+            }
+            
+            .glossary-term {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Celulares pequenos */
+        @media (max-width: 480px) {
+            .page-hero {
+                padding: 3rem 0 2rem;
+            }
+            
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .page-hero p {
+                font-size: 1rem;
+            }
+            
+            .floating-element {
+                display: none;
+            }
+            
+            .glossary-section {
+                padding: 2rem 0;
+            }
+            
+            .glossary-search {
+                margin-bottom: 1.5rem;
+            }
+            
+            .glossary-filters {
+                margin-bottom: 1.5rem;
+            }
+            
+            .glossary-filter {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .glossary-item {
+                padding: 1.2rem;
+            }
+            
+            .glossary-term {
+                font-size: 1.1rem;
+            }
+            
+            .glossary-definition {
+                font-size: 0.95rem;
+            }
+            
+            .glossary-example {
+                padding: 0.8rem;
+            }
+            
+            .glossary-example h4 {
+                font-size: 0.9rem;
+            }
+            
+            .glossary-example p {
+                font-size: 0.85rem;
+            }
+        }
+        
+        /* Celulares muito pequenos */
+        @media (max-width: 360px) {
+            .glossary-filters {
+                gap: 0.3rem;
+            }
+            
+            .glossary-filter {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.75rem;
+            }
+            
+            .glossary-item {
+                padding: 1rem;
+            }
+            
+            .glossary-term {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <h1 class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit;">
+                    <span class="logo-pi">π Sen</span>ática
+                </a>
+            </h1>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="dia-a-dia.html">No dia a dia</a></li>
+                    <li><a href="../jogos/jogos.html">Jogos</a></li>
+                    <li><a href="matematica-ti.html">Matemática na TI</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                </ul>
+            </nav>
+            <div class="overlay" id="overlay"></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="floating-elements">
+                <div class="floating-element">π</div>
+                <div class="floating-element">∑</div>
+                <div class="floating-element">∞</div>
+                <div class="floating-element">∫</div>
+                <div class="floating-element">√</div>
+                <div class="floating-element">θ</div>
+            </div>
+            <div class="container">
+                <h1>Glossário Matemático</h1>
+                <p>Encontre definições e exemplos dos principais termos matemáticos</p>
+            </div>
+        </section>
+
+        <section class="glossary-section">
+            <div class="container">
+                <div class="glossary-search">
+                    <input type="text" id="searchInput" placeholder="Pesquisar termo matemático...">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <div class="glossary-filters">
+                    <button class="glossary-filter active" data-filter="all">Todos</button>
+                    <button class="glossary-filter" data-filter="algebra">Álgebra</button>
+                    <button class="glossary-filter" data-filter="geometria">Geometria</button>
+                    <button class="glossary-filter" data-filter="aritmetica">Aritmética</button>
+                    <button class="glossary-filter" data-filter="calculo">Cálculo</button>
+                </div>
+
+                <div class="glossary-grid" id="glossaryGrid">
+                    <!-- Termo 1 -->
+                    <div class="glossary-item" data-category="algebra">
+                        <div class="glossary-term">
+                            <i class="fas fa-cube"></i>
+                            Variável
+                        </div>
+                        <span class="glossary-category">Álgebra</span>
+                        <p class="glossary-definition">
+                            Símbolo que representa um número desconhecido ou que pode assumir diferentes valores em uma expressão matemática.
+                        </p>
+                        <div class="glossary-example">
+                            <h4>Exemplo:</h4>
+                            <p>Na equação 2x + 3 = 11, "x" é a variável que representa o número desconhecido.</p>
+                        </div>
+                    </div>
+
+                    <!-- Termo 2 -->
+                    <div class="glossary-item" data-category="geometria">
+                        <div class="glossary-term">
+                            <i class="fas fa-shapes"></i>
+                            Triângulo Retângulo
+                        </div>
+                        <span class="glossary-category">Geometria</span>
+                        <p class="glossary-definition">
+                            Triângulo que possui um ángulo interno de 90 graus. O lado oposto ao ângulo reto é chamado de hipotenusa.
+                        </p>
+                        <div class="glossary-example">
+                            <h4>Exemplo:</h4>
+                            <p>No Teorema de Pitágoras: a² + b² = c², onde c é a hipotenusa e a, b são os catetos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Termo 3 -->
+                    <div class="glossary-item" data-category="aritmetica">
+                        <div class="glossary-term">
+                            <i class="fas fa-divide"></i>
+                            Mínimo Múltiplo Comum (MMC)
+                        </div>
+                        <span class="glossary-category">Aritmética</span>
+                        <p class="glossary-definition">
+                            Menor número positivo que é múltiplo comum de dois ou mais números.
+                        </p>
+                        <div class="glossary-example">
+                            <h4>Exemplo:</h4>
+                            <p>MMC de 4 e 6 é 12, pois 12 é o menor número divisível por ambos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Termo 4 -->
+                    <div class="glossary-item" data-category="calculo">
+                        <div class="glossary-term">
+                            <i class="fas fa-chart-line"></i>
+                            Derivada
+                        </div>
+                        <span class="glossary-category">Cálculo</span>
+                        <p class="glossary-definition">
+                            Mede a taxa de variação instantânea de uma função em relação à sua variável independente.
+                        </p>
+                        <div class="glossary-example">
+                            <h4>Exemplo:</h4>
+                            <p>A derivada de f(x) = x² é f'(x) = 2x, representando a inclinação da reta tangente em cada ponto.</p>
+                        </div>
+                    </div>
+
+                    <!-- Termo 5 -->
+                    <div class="glossary-item" data-category="algebra">
+                        <div class="glossary-term">
+                            <i class="fas fa-function"></i>
+                            Função Quadrática
+                        </div>
+                        <span class="glossary-category">Álgebra</span>
+                        <p class="glossary-definition">
+                            Função polinomial de segundo grau, representada por f(x) = ax² + bx + c, onde a ≠ 0.
+                        </p>
+                        <div class="glossary-example">
+                            <h4>Exemplo:</h4>
+                            <p>f(x) = 2x² - 3x + 1 é uma função quadrática que forma uma parábola quando grafada.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Adicionando mais termos para demonstração -->
+                    <div class="glossary-item" data-category="geometria">
+                        <div class="glossary-term">
+                            <i class="fas fa-circle"></i>
+                            Circunferência
+                        </div>
+                        <span class="glossary-category">Geometria</span>
+                        <p class="glossary-definition">
+                            Conjunto de todos os pontos de um plano que estão a uma mesma distância de um ponto fixo chamado centro.
+                        </p>
+                        <div class="glossary-example">
+                            <h4>Exemplo:</h4>
+                            <p>A fórmula da circunferência é (x - h)² + (y - k)² = r², onde (h,k) é o centro e r é o raio.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glossary-item" data-category="aritmetica">
+                        <div class="glossary-term">
+                            <i class="fas fa-percentage"></i>
+                            Porcentagem
+                        </div>
+                        <span class="glossary-category">Aritmética</span>
+                        <p class="glossary-definition">
+                            Razão centesimal representada pelo símbolo %, que indica uma proporção em relação a 100.
+                        </p>
+                        <div class="glossary-example">
+                            <h4>Exemplo:</h4>
+                            <p>25% de 200 é igual a 50, pois 25/100 × 200 = 50.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glossary-item" data-category="calculo">
+                        <div class="glossary-term">
+                            <i class="fas fa-square-root-alt"></i>
+                            Integral
+                        </div>
+                        <span class="glossary-category">Cálculo</span>
+                        <p class="glossary-definition">
+                            Operação inversa da derivada, usada para calcular áreas, volumes e outras grandezas acumuladas.
+                        </p>
+                        <div class="glossary-example">
+                            <h4>Exemplo:</h4>
+                            <p>A integral de 2x é x² + C, onde C é a constante de integração.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="main-footer">
+        <div class="container footer-text">
+            <p>Feito por alunos do Senac - Feira de Ciências 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu responsivo
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        const overlay = document.getElementById('overlay');
+        
+        function toggleMenu() {
+            menuToggle.classList.toggle('active');
+            mainNav.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = mainNav.classList.contains('active') ? 'hidden' : '';
+        }
+        
+        menuToggle.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+        
+        // Fechar menu ao clicar em um link
+        const navLinks = document.querySelectorAll('.main-nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Filtros e busca do glossário
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.glossary-filter');
+        const glossaryItems = document.querySelectorAll('.glossary-item');
+
+        // Filtro por categoria
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                filterGlossary(filter);
+            });
+        });
+
+        // Busca em tempo real
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            filterGlossary('all', searchTerm);
+        });
+
+        function filterGlossary(category, searchTerm = '') {
+            let visibleItems = 0;
+            
+            glossaryItems.forEach(item => {
+                const itemCategory = item.dataset.category;
+                const term = item.querySelector('.glossary-term').textContent.toLowerCase();
+                const definition = item.querySelector('.glossary-definition').textContent.toLowerCase();
+                
+                const matchesCategory = category === 'all' || itemCategory === category;
+                const matchesSearch = term.includes(searchTerm) || definition.includes(searchTerm);
+                
+                if (matchesCategory && matchesSearch) {
+                    item.style.display = 'block';
+                    visibleItems++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Mostrar mensagem se não houver resultados
+            const noResults = document.getElementById('noResults') || createNoResultsMessage();
+            if (visibleItems === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+        
+        function createNoResultsMessage() {
+            const noResults = document.createElement('div');
+            noResults.id = 'noResults';
+            noResults.className = 'no-results';
+            noResults.innerHTML = '<p>Nenhum termo encontrado. Tente uma busca diferente.</p>';
+            document.getElementById('glossaryGrid').appendChild(noResults);
+            return noResults;
+        }
+    </script>
+</body>
+</html>

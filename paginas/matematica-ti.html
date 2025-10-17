@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática na TI - π Senática</title>
+    <link rel="shortcut icon" href="../img/icon2.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== VARIÁVEIS CSS PRINCIPAIS ===== */
+        :root {
+            /* Cores padrão */
+            --primary-blue: #224289;
+            --accent-orange: #FF8C2F;
+            --footer-blue: #1A3366;
+            --background-white: #FFFFFF;
+            --body-background: #F8F9FA;
+            --text-light-gray: #555555;
+            --font-primary: 'Poppins', sans-serif;
+            
+            /* Tamanhos de fonte */
+            --font-size-base: 16px;
+            --font-size-large: 1.25rem;
+            --font-size-xlarge: 1.5rem;
+            --line-height-normal: 1.6;
+            --line-height-loose: 1.8;
+        }
+
+        /* ===== ESTILOS GERAIS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--body-background);
+            color: var(--text-light-gray);
+            line-height: var(--line-height-normal);
+            font-size: var(--font-size-base);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        .main-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--footer-blue));
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--background-white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo-pi {
+            color: var(--accent-orange);
+            font-weight: 700;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .main-nav a {
+            color: var(--background-white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .main-nav a:hover,
+        .main-nav a:focus {
+            color: var(--accent-orange);
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+            outline: 2px solid var(--accent-orange);
+        }
+
+        .main-nav a.active {
+            background: rgba(255,255,255,0.2);
+            color: var(--accent-orange);
+        }
+
+        /* ===== MENU HAMBURGUER ===== */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .menu-toggle span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: var(--background-white);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== ESTILOS ESPECÍFICOS PARA PÁGINA MATEMÁTICA NA TI ===== */
+
+        /* Hero Section Específica */
+        .page-hero {
+            background: 
+                linear-gradient(135deg, 
+                    rgba(34, 66, 137, 0.95) 0%, 
+                    rgba(26, 51, 102, 0.92) 50%, 
+                    rgba(20, 40, 80, 0.9) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T50,90 T30,70 T10,50 T30,30 Z" fill="white"/></svg>') repeat,
+                radial-gradient(circle at 20% 80%, rgba(255, 140, 47, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            color: var(--background-white);
+            padding: 6rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 65%, rgba(255, 140, 47, 0.1) 75%, transparent 85%),
+                linear-gradient(-45deg, transparent 65%, rgba(255, 255, 255, 0.05) 75%, transparent 85%);
+            animation: shine 8s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 140, 47, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(34, 66, 137, 0.1) 0%, transparent 30%);
+            z-index: 1;
+        }
+
+        .page-hero .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, #ffffff 0%, #e6f0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .page-hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: var(--line-height-loose);
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.1);
+            font-size: 2rem;
+            animation: floatRandom 15s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 70%; left: 10%; animation-delay: 2s; }
+        .floating-element:nth-child(3) { top: 30%; right: 5%; animation-delay: 4s; }
+        .floating-element:nth-child(4) { top: 80%; right: 15%; animation-delay: 6s; }
+        .floating-element:nth-child(5) { top: 50%; left: 15%; animation-delay: 8s; }
+        .floating-element:nth-child(6) { top: 20%; right: 20%; animation-delay: 10s; }
+
+        @keyframes floatRandom {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translate(20px, -15px) rotate(5deg) scale(1.1);
+            }
+            50% {
+                transform: translate(-15px, 10px) rotate(-3deg) scale(0.9);
+            }
+            75% {
+                transform: translate(10px, 20px) rotate(2deg) scale(1.05);
+            }
+        }
+
+        @keyframes shine {
+            0%, 100% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Seção de Conteúdo Principal - Layout Específico */
+        .content-section {
+            padding: 5rem 0;
+            background: var(--body-background);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .content-card {
+            background: var(--background-white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(34, 66, 137, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(34, 66, 137, 0.1);
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-orange));
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(34, 66, 137, 0.15);
+        }
+
+        /* Cabeçalhos dos Cards com Ícones */
+        .content-card h2 {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .content-card h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-orange);
+            border-radius: 3px;
+        }
+
+        .content-card h2::before {
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-blue), var(--footer-blue));
+            color: white;
+            border-radius: 10px;
+        }
+
+        /* Ícones específicos para cada card */
+        .content-card:nth-child(1) h2::before {
+            content: '\f0e8';
+            /* Ícone de fluxo */
+        }
+
+        .content-card:nth-child(2) h2::before {
+            content: '\f023';
+            /* Ícone de cadeado */
+        }
+
+        .content-card:nth-child(3) h2::before {
+            content: '\f085';
+            /* Ícone de engrenagem */
+        }
+
+        .content-card p {
+            color: var(--text-light-gray);
+            line-height: 1.7;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-card h3 {
+            color: var(--primary-blue);
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.3rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .content-card h3::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--accent-orange);
+            border-radius: 50%;
+        }
+
+        .content-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .content-card li {
+            padding: 0.7rem 0;
+            color: var(--text-light-gray);
+            position: relative;
+            padding-left: 2rem;
+            line-height: 1.6;
+            border-bottom: 1px solid rgba(34, 66, 137, 0.1);
+        }
+
+        .content-card li:last-child {
+            border-bottom: none;
+        }
+
+        .content-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        /* Seção de Exemplos Interativos */
+        .examples-section {
+            padding: 4rem 0;
+            background: var(--background-white);
+        }
+
+        .examples-section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .examples-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-orange);
+            border-radius: 2px;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .example-card {
+            background: var(--body-background);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(34, 66, 137, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(34, 66, 137, 0.12);
+        }
+
+        .example-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--footer-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .example-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .example-card p {
+            color: var(--text-light-gray);
+            line-height: 1.6;
+        }
+
+        /* Seção de Citação */
+        .quote-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(34, 66, 137, 0.05), rgba(255, 140, 47, 0.05));
+            text-align: center;
+        }
+
+        .quote-section blockquote {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+            line-height: 1.6;
+            position: relative;
+            padding: 0 3rem;
+        }
+
+        .quote-section blockquote::before,
+        .quote-section blockquote::after {
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 2rem;
+            color: var(--accent-orange);
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .quote-section blockquote::before {
+            content: '\f10d';
+            left: 0;
+            top: -10px;
+        }
+
+        .quote-section blockquote::after {
+            content: '\f10e';
+            right: 0;
+            bottom: -10px;
+        }
+
+        .quote-section p {
+            margin-top: 1.5rem;
+            color: var(--text-light-gray);
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        .main-footer {
+            background: linear-gradient(135deg, var(--footer-blue), var(--primary-blue));
+            color: var(--background-white);
+            padding: 2.5rem 0;
+            text-align: center;
+            border-top: 4px solid var(--accent-orange);
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 500;
+            color: var(--background-white);
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        
+        /* Tablets e telas menores */
+        @media (max-width: 1024px) {
+            .page-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .page-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 2rem;
+            }
+        }
+
+        /* Tablets pequenos e celulares grandes */
+        @media (max-width: 768px) {
+            .page-hero {
+                padding: 4rem 0 3rem;
+                min-height: 50vh;
+            }
+
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .page-hero p {
+                font-size: 1.1rem;
+            }
+
+            .floating-element {
+                font-size: 1.5rem;
+            }
+
+            .content-section {
+                padding: 3rem 0;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .content-card {
+                padding: 2rem;
+            }
+            
+            .content-card h2 {
+                font-size: 1.6rem;
+            }
+
+            .quote-section {
+                padding: 3rem 0;
+            }
+            
+            .quote-section blockquote {
+                font-size: 1.3rem;
+                padding: 0 2rem;
+            }
+
+            .examples-section {
+                padding: 3rem 0;
+            }
+            
+            .examples-section h2 {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+
+            /* ===== MENU HAMBURGUER ATUALIZADO ===== */
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .main-nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, var(--primary-blue), var(--footer-blue));
+                padding: 1rem 0;
+                transform: translateY(-10px);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .main-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .main-nav ul {
+                flex-direction: column;
+                gap: 0;
+                padding: 0 20px;
+            }
+
+            .main-nav li {
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .main-nav a {
+                display: block;
+                padding: 1rem;
+                border-radius: 0;
+                width: 100%;
+            }
+
+            .main-nav a:hover,
+            .main-nav a:focus {
+                transform: none;
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            /* Animação do menu hamburguer */
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+        }
+
+        /* Celulares pequenos */
+        @media (max-width: 480px) {
+            .page-hero {
+                padding: 3rem 0 2rem;
+            }
+
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .page-hero p {
+                font-size: 1rem;
+            }
+
+            .floating-element {
+                display: none;
+            }
+
+            .content-card {
+                padding: 1.5rem;
+            }
+
+            .content-card h2 {
+                font-size: 1.5rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .content-card h2::before {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .quote-section blockquote {
+                font-size: 1.2rem;
+                padding: 0 1.5rem;
+            }
+
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+        }
+        
+        /* Celulares muito pequenos */
+        @media (max-width: 360px) {
+            .page-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .page-hero p {
+                font-size: 0.9rem;
+            }
+            
+            .content-card {
+                padding: 1.2rem;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <h1 class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit;">
+                    <span class="logo-pi">π Sen</span>ática
+                </a>
+            </h1>
+            <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="main-nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="dia-a-dia.html">No dia a dia</a></li>
+                    <li><a href="../jogos/jogos.html">Jogos</a></li>
+                    <li><a href="matematica-ti.html" class="active">Matemática na TI</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="floating-elements">
+                <div class="floating-element">π</div>
+                <div class="floating-element">∑</div>
+                <div class="floating-element">∞</div>
+                <div class="floating-element">∫</div>
+                <div class="floating-element">√</div>
+                <div class="floating-element">θ</div>
+            </div>
+            <div class="container">
+                <h1>Matemática na Tecnologia da Informação</h1>
+                <p>Descubra como a matemática é fundamental para a computação e desenvolvimento de software</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h2>Lógica Booleana</h2>
+                        <p>A base de toda a programação e circuitos digitais. Desenvolvida por George Boole no século
+                            XIX, a lógica booleana usa operadores como AND, OR e NOT para criar condições e tomar
+                            decisões em sistemas computacionais.</p>
+
+                        <h3>Aplicações Práticas:</h3>
+                        <ul>
+                            <li>Condicionais em programação (if/else)</li>
+                            <li>Circuitos digitais e portas lógicas</li>
+                            <li>Bancos de dados (consultas SQL com WHERE)</li>
+                            <li>Buscas na internet (operadores de busca)</li>
+                            <li>Design de interfaces (estados de botões)</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-card">
+                        <h2>Criptografia</h2>
+                        <p>A matemática é essencial para proteger informações na era digital. Algoritmos criptográficos
+                            usam teoria dos números, álgebra e probabilidade para garantir a segurança e privacidade dos
+                            dados.</p>
+
+                        <h3>Conceitos Matemáticos Aplicados:</h3>
+                        <ul>
+                            <li>Números primos e fatoração (RSA)</li>
+                            <li>Álgebra modular (criptografia de chave pública)</li>
+                            <li>Funções de hash (SHA, MD5)</li>
+                            <li>Teoria da informação (entropia)</li>
+                            <li>Curvas elípticas (criptografia moderna)</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-card">
+                        <h2>Algoritmos e Complexidade</h2>
+                        <p>A matemática ajuda a medir e otimizar a eficiência dos algoritmos. A notação Big O permite
+                            comparar diferentes abordagens e escolher a mais eficiente para resolver problemas
+                            computacionais.</p>
+
+                        <h3>Tipos de Complexidade:</h3>
+                        <ul>
+                            <li>O(1) - Tempo constante (acesso a array)</li>
+                            <li>O(log n) - Tempo logarítmico (busca binária)</li>
+                            <li>O(n) - Tempo linear (busca sequencial)</li>
+                            <li>O(n²) - Tempo quadrático (algoritmos de ordenação simples)</li>
+                            <li>O(2^n) - Tempo exponencial (problemas NP-completos)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="examples-section">
+            <div class="container">
+                <h2>Outras Aplicações da Matemática na TI</h2>
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <i class="fas fa-chart-line icon"></i>
+                        <h3>Estatística e Machine Learning</h3>
+                        <p>Probabilidade, regressão e análise estatística são fundamentais para algoritmos de
+                            inteligência artificial e aprendizado de máquina.</p>
+                    </div>
+                    <div class="example-card">
+                        <i class="fas fa-vector-square icon"></i>
+                        <h3>Geometria Computacional</h3>
+                        <p>Usada em gráficos 3D, jogos, realidade virtual e sistemas de informação geográfica para
+                            representar e manipular formas espaciais.</p>
+                    </div>
+                    <div class="example-card">
+                        <i class="fas fa-network-wired icon"></i>
+                        <h3>Teoria dos Grafos</h3>
+                        <p>Aplicações em redes sociais, roteamento de internet, otimização de rotas e organização de
+                            dados interconectados.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quote-section">
+            <div class="container">
+                <blockquote>
+                    "A matemática é a linguagem com a qual Deus escreveu o universo. Na computação, ela se torna a
+                    ferramenta que nos permite traduzir essa linguagem em soluções práticas."
+                </blockquote>
+                <p>— Adaptado de Galileu Galilei</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-text">
+            <p>Feito por alunos e professores do Senac Natal Zona Norte - Feira de Ciências 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Hamburguer
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mainNav = document.querySelector('.main-nav');
+
+        menuToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            mainNav.classList.toggle('active');
+            
+            // Atualiza o atributo aria-expanded para acessibilidade
+            const isExpanded = this.classList.contains('active');
+            this.setAttribute('aria-expanded', isExpanded);
+        });
+
+        // Fecha o menu ao clicar em um link
+        document.querySelectorAll('.main-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Fecha o menu ao clicar fora dele
+        document.addEventListener('click', (e) => {
+            const isClickInsideNav = mainNav.contains(e.target);
+            const isClickOnToggle = menuToggle.contains(e.target);
+            
+            if (!isClickInsideNav && !isClickOnToggle && mainNav.classList.contains('active')) {
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
+</body>
+
+</html>
